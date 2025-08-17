@@ -1,0 +1,74 @@
+Main.js code
+
+const { app, BrowserWindow } = require("electron");
+
+function createWindow() {
+  const win = new BrowserWindow({
+    width: 800,
+    height: 600,
+    webPreferences: {
+      nodeIntegration: true, // only use if you need it
+    },
+  });
+
+  win.loadFile("index.html"); // Make sure you have an index.html
+}
+
+app.whenReady().then(() => {
+  createWindow();
+
+  app.on("activate", () => {
+    if (BrowserWindow.getAllWindows().length === 0) {
+      createWindow();
+    }
+  });
+});
+
+app.on("window-all-closed", () => {
+  if (process.platform !== "darwin") {
+    app.quit();
+  }
+});
+
+
+PACKAGE.JSON CODE
+{
+  "name": "my-electron-app",
+  "version": "1.0.0",
+  "description": "A simple Electron app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^30.0.0"
+  }
+}
+
+
+index.html CODE
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Hello World</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;  /* Centers horizontally */
+        align-items: center;      /* Centers vertically */
+        font-family: Arial, sans-serif;
+        font-size: 2em;
+      }
+    </style>
+  </head>
+  <body>
+    Hello World
+  </body>
+</html>
+
+
+then do the rest as the tutorial
